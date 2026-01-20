@@ -4,6 +4,10 @@ const app=express();
 const dotenv=require('dotenv');
 dotenv.config();
 
+const api_routes=require('./routes/contact_routes');
+
+app.use('/api/contact',api_routes);
+
 app.get('/',(req,res)=>{
     res.send('Hello from Express');
 });
