@@ -11,8 +11,10 @@ connectDB();
 
 
 const api_routes=require('./routes/contact_routes');
+const user_routes=require('./routes/user_routes');
 
 app.use('/api/contact',api_routes);
+app.use('/api/user',user_routes);
 
 app.get('/',(req,res)=>{
     res.send('Hello from Express');

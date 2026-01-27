@@ -61,6 +61,13 @@ module.exports.create_contact = async (req, res) => {
     }
 };
 
-module.exports.delete_contact=(req,res)=>{
-    res.send('Delete a contact');
+module.exports.delete_contact=async (req,res)=>{
+    // res.send('Delete a contact');
+    const contact=await Contact.findById(req.params.id);
+    if(!contact){
+        return res.status(404).json({message:'Contact not found'});
+    }
+    await Contact.findByIdAndDelete(req.params.id);
+    // await contact.remove();
+    res.status(200).json({message:'Contact deleted successfully'});
 }
