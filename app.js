@@ -3,6 +3,12 @@ const app=express();
 
 const dotenv=require('dotenv');
 dotenv.config();
+app.use(express.json());
+app.use(express.urlencoded({extended:true}));
+
+const connectDB=require('./config/db_connect');
+connectDB();
+
 
 const api_routes=require('./routes/contact_routes');
 
